@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: pilot-booking-system
+
+  # ==============================
+  # Database (MySQL)
+  # ==============================
+  # datasource:
+  #   url: jdbc:mysql://localhost:3306/pilot_booking_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+  #   username: root
+  #   password: root
+  #   driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # --- To use PostgreSQL instead, comment the block above and uncomment below ---
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pilot_booking_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+    defer-datasource-initialization: true
+
+  # Load sample/demo data on startup (safe to re-run: uses INSERT IGNORE / ON CONFLICT-style guards)
+  sql:
+    init:
+      mode: never
+
+# ==============================
+# JWT
+# ==============================
+# NOTE: in production, load this from an environment variable, not source control.
+jwt:
+  secret: ThisIsADemoSecretKeyForPilotBookingSystemChangeMeInProduction123456
+  expiration-ms: 86400000
+
+# ==============================
+# Server
+# ==============================
+server:
+  port: 8080
+
+# ==============================
+# Swagger / OpenAPI docs
+# ==============================
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
